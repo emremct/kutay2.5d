@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Kutay</title>
+<meta name="description" content="Kutay'ın kedisini robotlar kaçırdı. Neo İstanbul'un çatılarında, bütün gövdesi gerçek fizikle hareket eden bir 2.5D nişancı.">
+<meta property="og:title" content="Kutay">
+<meta property="og:description" content="A 2.5D shooter on the roofs of Neo Istanbul. No animation clips: every step, fall and flying robot arm is physics.">
+<meta property="og:image" content="https://emremct.github.io/kutay2.5d/cover.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0b1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0b1e' d='M0 0h8v8H0z'/%3E%3Cpath fill='%23ff74b0' d='M1 1h1v6H1zM2 3h1v2H2zM3 2h1v1H3zM4 1h2v1H4zM3 5h1v1H3zM4 6h2v1H4z'/%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;height:100%;background:#07060f;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+  #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#0d0b1e;color:#b8c2d8;font:16px ui-monospace,Menlo,Consolas,monospace;text-align:center;padding:0 24px;transition:opacity .5s}
+  #load svg{width:min(420px,76vw);filter:drop-shadow(0 0 14px #e8388a)}
+  #bar{width:min(420px,76vw);height:12px;background:#231a4a;box-shadow:0 0 0 4px #07060f,0 0 0 6px #4b2f8a}
+  #bar i{display:block;height:100%;width:0;background:#ff74b0}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="load"><svg id="logo" shape-rendering="crispEdges" fill="#ff74b0" role="img" aria-label="Kutay"></svg><div id="bar"><i id="fill"></i></div><div id="say"></div></div>
+<script>
+  var L=["#...#.#...#.#####..###..#...#","#..#..#...#...#...#...#.#...#","#.#...#...#...#...#...#..#.#.","##....#...#...#...#####...#..","#.#...#...#...#...#...#...#..","#..#..#...#...#...#...#...#..","#...#..###....#...#...#...#.."],p="";
+  L.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]==="#")p+="M"+x+" "+y+"h1v1h-1z";});
+  var logo=document.getElementById("logo");logo.setAttribute("viewBox","0 0 29 7");logo.innerHTML='<path d="'+p+'"/>';
+  var en=/[?&]lang=en/.test(location.search),say=document.getElementById("say"),fill=document.getElementById("fill"),load=document.getElementById("load"),canvas=document.getElementById("unity-canvas");
+  say.textContent=en?"Loading. Best with sound.":"Yükleniyor. Sesi açmayı unutma.";
+  function fail(){say.textContent=en?"This browser could not open the game. Please try a current Chrome, Edge or Safari.":"Bu tarayıcı oyunu açamadı. Güncel bir Chrome, Edge ya da Safari ile dene.";}
+  if(!document.createElement("canvas").getContext("webgl2"))fail();else{
+    var s=document.createElement("script");s.src="Build/Web.loader.js";s.onerror=fail;
+    s.onload=function(){createUnityInstance(canvas,{arguments:[],dataUrl:"Build/Web.data.unityweb",frameworkUrl:"Build/Web.framework.js.unityweb",codeUrl:"Build/Web.wasm.unityweb",streamingAssetsUrl:"StreamingAssets",companyName:"emremct",productName:"Kutay",productVersion:"4.0.5",devicePixelRatio:Math.min(window.devicePixelRatio||1,2),showBanner:function(m,t){if(t==="error")console.error(m);}},function(v){fill.style.width=v*100+"%";}).then(function(u){window.kutay=u;if(en)u.SendMessage("Kutay (press Play)","UseEnglish");load.style.opacity=0;setTimeout(function(){load.remove();},600);canvas.focus();}).catch(function(e){console.error(e);fail();});};
+    document.body.appendChild(s);
+  }
+  ["touchstart","touchmove","gesturestart"].forEach(function(n){document.addEventListener(n,function(e){if(e.target===canvas)e.preventDefault();},{passive:false});});
+  canvas.addEventListener("contextmenu",function(e){e.preventDefault();});
+  document.addEventListener("keydown",function(e){if([" ","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].indexOf(e.key)>=0)e.preventDefault();});
+</script>
+</body>
+</html>
